@@ -78,7 +78,7 @@ public class RegistrationPage {
     }
 
 
-    public void setDOB(String year, String month, String day) {
+    public void setDOB() {
         dateOfBirthInput.click();
         yearDropdown.click();
         monthDropdown.click();

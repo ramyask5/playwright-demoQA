@@ -5,6 +5,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import pompackage.RegistrationPage;
 import utils.FormData;
+import utils.ReadConfig;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -12,29 +13,27 @@ import java.util.Map;
 public class RegistrationTest extends Baseclass {
     @Test
     public void fillAndSubmitForm() {
-        FormData formData=new FormData();
+        ReadConfig readConfig=new ReadConfig();
+        String fname =FormData.getFirstName();
+        String lname = FormData.getLastName();
+        String email = FormData.getEmail();
+        String mobile = FormData.getMobileNum();
+        String gender = FormData.getGender();
 
-
-        String fname =formData.getFirstName();
-        String lname = formData.getLastName();
-        String email = formData.getEmail();
-        String mobile = formData.getMobileNum();
-        String gender = formData.getGender();
-
-        String address = formData.getAddress();
-        String dob = "April,1990";
-        String subjects = "Maths";
-        String hobbies = "Sports, Reading";
-        String picture = "20250730_OBGA.";
-        String stateCity = "NCR Delhi";
+        String address = FormData.getAddress();
+        String dob = readConfig.getDob();
+        String subjects = readConfig.getSubjects();
+        String hobbies = readConfig.getHobbies();
+        String picture =readConfig.getPicture();
+        String stateCity = readConfig.getStateCity();
 
         RegistrationPage form = new RegistrationPage(page);
         form.navigateToForm();
         form.fillUserDetail(fname,lname,email,mobile);
         form.selectGender();
         //form.selectGender(gender);
-        form.setDOB("1990","April","20");
-        form.addSubject("Maths");
+        form.setDOB();
+        form.addSubject(subjects);
         form.selectHobbies();
         form.uploadFile( "C:/Users/Microsoft/IdeaProjects/PlaywrightdemoQA/src/test/resources/image1.jpg");
         //form.uploadFile(System.getProperty("user.dir") + "/src/test/resources/test.jpg");
@@ -61,7 +60,7 @@ public class RegistrationTest extends Baseclass {
         expectedData.put("Address", address);
         expectedData.put("State and City", stateCity);
 
-        // Loop through table rows in the confirmation modal
+
         for (Map.Entry<String, String> entry : expectedData.entrySet()) {
             String actualValue = page.locator("//td[text()='" + entry.getKey() + "']/following-sibling::td")
                     .textContent().trim();
