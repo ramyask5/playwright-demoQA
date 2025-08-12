@@ -19,7 +19,6 @@ public class RegistrationTest extends Baseclass {
         String email = FormData.getEmail();
         String mobile = FormData.getMobileNum();
         String gender = FormData.getGender();
-
         String address = FormData.getAddress();
         String dob = readConfig.getDob();
         String subjects = readConfig.getSubjects();
