@@ -108,7 +108,7 @@ public class RegistrationPage {
         addressInput.fill(address);
     }
 
-    public void selectStateCity(String state, String city) {
+    public void selectStateCity() {
         stateDropdown.click();
         stateOptionNCR.click();
         cityDropdown.click();
@@ -120,19 +120,19 @@ public class RegistrationPage {
         submitButton.click();
         confirmationText.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(10000)); // wait 10s
-        //submitButton.click();
+                .setTimeout(10000));
+
     }
 
     public String verifyModalTitle() {
         return confirmationText.textContent().trim();
-        //return confirmationText.isVisible();
+
     }
     public void logConfirmationTableValues() {
-        // Wait for modal to appear
+
         page.locator("#example-modal-sizes-title-lg").waitFor();
 
-        // Target all rows inside the table
+
         Locator rows = page.locator(".table-responsive table tbody tr");
 
         int rowCount = rows.count();

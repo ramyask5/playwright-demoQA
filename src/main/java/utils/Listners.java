@@ -27,9 +27,9 @@ public class Listners extends TestListenerAdapter {
         htmlReporter=new ExtentSparkReporter(System.getProperty("user.dir")+ "./src/main/resources/extentReport/index.html");
         extent=new ExtentReports();
         extent.attachReporter(htmlReporter);
-        extent.setSystemInfo("Name","PitPeo");
-        extent.setSystemInfo("Environment","https://www.fitpeo.com/");
-        extent.setSystemInfo("User","Vrushbah Umale");
+        extent.setSystemInfo("Name","demoQA");
+        extent.setSystemInfo("Environment","https://demoqa.com/automation-practice-form");
+        extent.setSystemInfo("User","Ramya");
         htmlReporter.config().setDocumentTitle("Automation Extent Report");
         htmlReporter.config().setReportName(" Test Result ");
         htmlReporter.config().setTheme(Theme.STANDARD);

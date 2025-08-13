@@ -6,14 +6,17 @@ public class FormData {
     private static final Faker faker = new Faker();
 
     public static String getFirstName() {
+
         return faker.name().firstName();
     }
 
     public static String getLastName() {
+
         return faker.name().lastName();
     }
 
     public static String getEmail() {
+
         return faker.internet().emailAddress();
     }
 

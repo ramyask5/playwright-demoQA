@@ -34,10 +34,10 @@ public class RegistrationTest extends Baseclass {
         form.setDOB();
         form.addSubject(subjects);
         form.selectHobbies();
-        form.uploadFile( "C:/Users/Microsoft/IdeaProjects/PlaywrightdemoQA/src/test/resources/image1.jpg");
+        form.uploadFile( readConfig.getImagePath());
         //form.uploadFile(System.getProperty("user.dir") + "/src/test/resources/test.jpg");
         form.fillAddress(address);
-        form.selectStateCity("NCR", "Delhi");
+        form.selectStateCity();
 
         form.submitForm();
         form.logConfirmationTableValues();
